@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitab Saku Export Import — Muhammad Lutfi Yunus</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0b2a4a;--red:#d7262b;--sun:#ffb703;--foam:#eef4f8;--card:#fff;--ink:#132033}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.65 'Plus Jakarta Sans',sans-serif;background:var(--foam);color:var(--ink);padding-bottom:90px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
+.wrap{max-width:860px;margin:auto;padding:0 16px}
+header{background:var(--sea);color:#fff;padding:20px 0 0;overflow:hidden}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{background:#fff;border-radius:10px;padding:8px 12px;height:58px;min-width:110px;display:grid;place-items:center;color:var(--red);font-weight:800}
+.logo img{max-height:42px;max-width:150px}
+.stamp{border:3px double var(--sun);color:var(--sun);padding:5px 10px;transform:rotate(5deg);font-weight:800;font-size:12px;text-align:center}
+.hero{display:grid;grid-template-columns:1fr 230px;gap:24px;align-items:end;margin-top:28px}
+h1{font-size:clamp(40px,9vw,76px);padding-bottom:24px}
+.hero p{margin:-10px 0 24px;opacity:.85}
+.photo{height:280px;border-radius:120px 120px 0 0;border:6px solid var(--sun);border-bottom:0;background:var(--red);display:grid;place-items:center;font:800 64px 'Bricolage Grotesque';overflow:hidden;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.boxes{height:22px;background:repeating-linear-gradient(90deg,var(--red) 0 70px,var(--sun) 70px 120px,#2a9d8f 120px 200px,#fff 200px 204px)}
+nav{position:sticky;top:0;z-index:5;background:var(--card);box-shadow:0 2px 8px #0002;display:flex;overflow-x:auto;padding:8px;gap:6px}
+button{font:600 14px 'Plus Jakarta Sans',sans-serif;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--foam);color:var(--ink);white-space:nowrap}
+nav button.on,.go{background:var(--red);color:#fff}
+section{display:none;padding-top:28px}section.on{display:block}
+h2{font-size:30px;color:var(--sea);margin-bottom:8px}
+details,.box{background:var(--card);border-radius:12px;padding:14px 16px;margin:10px 0;border-left:6px solid var(--sea)}
+summary{font-weight:600;cursor:pointer}
+.tip{border-color:var(--sun);background:#fff6da}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0}
+td,th{padding:10px;border-bottom:1px solid #dde5ee;text-align:left;vertical-align:top}th{background:var(--sea);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+label{font-size:13px;font-weight:600}input,select{width:100%;padding:10px;border:2px solid #cdd9e5;border-radius:8px;font:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+.total{background:var(--sea);color:#fff;border-radius:14px;padding:18px;margin-top:14px}.total b{color:var(--sun)}
+.pager{position:fixed;bottom:0;left:0;right:0;background:var(--card);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -2px 8px #0002}
+footer{text-align:center;font-size:13px;margin-top:36px;opacity:.7}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.photo{width:200px;height:240px;margin:auto}h1{padding:0}}
+
+:root{--sea:#071d38;--gold:#d9a441;--foam:#f3f5f9}
+body.dark{--foam:#08111f;--card:#111f33;--ink:#e6edf7;color-scheme:dark}
+body.dark h2{color:var(--gold)}body.dark .tip{background:#2a2414}body.dark td,body.dark th{border-color:#263a57}
+header{background:radial-gradient(circle at 85% 10%,#1d5b8f,var(--sea) 60%);border-bottom:4px solid var(--gold)}
+h1{color:#f6d58e}.photo{border-color:var(--gold);box-shadow:0 0 0 8px #d9a44133,0 -10px 40px #0006}
+section.on{animation:in .3s}@keyframes in{from{opacity:0;transform:translateX(14px)}}
+h2{font-size:36px}h3{margin-top:18px}
+details,.box{border-left:0;border:1px solid #8aa0bd40;box-shadow:0 8px 24px #071d3812}
+details[open]{border-color:var(--gold)}
+table{border-radius:12px;overflow:hidden}.total{background:linear-gradient(135deg,#071d38,#174a78);border:1px solid var(--gold)}
+nav button.on,.go{background:linear-gradient(135deg,#d7262b,#8f1016)}
+nav button.done:not(.on)::after{content:" ✓";color:#2a9d8f}
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--gold);z-index:20;transition:width .3s}
+.tools{display:flex;gap:8px;margin-bottom:10px}
+pre{white-space:pre-wrap;font:inherit;margin:8px 0}
+@media(min-width:1000px){body{padding-left:216px}nav{position:fixed;left:0;top:0;bottom:0;width:216px;flex-direction:column;gap:4px;padding:14px 12px;overflow-y:auto;box-shadow:2px 0 12px #0002}nav button{flex-shrink:0;text-align:left;padding:9px 12px}.pager{left:216px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo"><img src="https://drive.google.com/thumbnail?id=1vm-B0qk4ech1uS4htVS572BsBJJfR0VP&sz=w600" alt="Logo perusahaan" referrerpolicy="no-referrer" onerror="this.replaceWith('LOGO')"></div><div class="stamp">HANYA UNTUK<br>PRIBADI</div></div>
+ <div class="hero"><div><h1>Kitab Saku Export Import</h1><p>Dari tanya harga sampai barang tiba di gudang.<br>Disusun untuk <b>Muhammad Lutfi Yunus</b>.</p></div>
+ <div class="photo">MLY<img src="https://drive.google.com/thumbnail?id=1lcH7kJEHIxYRBWqQ7xGnI0SHkN1VRvRr&sz=w800" alt="Foto Muhammad Lutfi Yunus" referrerpolicy="no-referrer" onerror="this.remove()"></div></div>
+</div><div class="boxes"></div></header>
+<div id="bar"></div><nav id="nav"></nav>
+<main class="wrap"><div class="tools" style="margin-top:16px"><button id="mode">Ganti mode terang/gelap</button></div>
+
+<section data-t="Dasar">
+<h2>Kenali pemainnya dulu</h2><p>Impor berarti memasukkan barang ke daerah pabean, ekspor berarti mengeluarkannya. Sebagai pihak ketiga, kita penghubung: memastikan data benar, biaya jelas, dan semua pihak bergerak.</p>
+<div class="scroll"><table><tr><th>Pihak</th><th>Tugas</th></tr>
+<tr><td>Kita (3rd party)</td><td>Verifikasi data, estimasi biaya, koordinasi, update klien</td></tr>
+<tr><td>Klien</td><td>Data barang, dokumen, pembayaran</td></tr>
+<tr><td>PPJK</td><td>Membuat PIB/PEB dan mengurus clearance</td></tr>
+<tr><td>Pelayaran / airline</td><td>Booking, jadwal, BL/AWB, kontainer</td></tr>
+<tr><td>Trucking</td><td>Pickup dan delivery</td></tr></table></div>
+<div class="box tip"><b>Tips trainer:</b> jangan menjanjikan barang pasti lolos atau tanggal pasti keluar. Janjikan update yang rutin dan jujur.</div>
+</section>
+
+<section data-t="Incoterms">
+<h2>Siapa bayar, siapa tanggung risiko</h2><p>Incoterms 2020 yang paling sering ditemui. Sepakati ini sebelum menghitung harga.</p>
+<div class="scroll"><table><tr><th>Term</th><th>Penjual menanggung</th><th>Risiko pindah ke pembeli</th></tr>
+<tr><td><b>EXW</b></td><td>Menyediakan barang di tempatnya</td><td>Di gudang penjual</td></tr>
+<tr><td><b>FOB</b></td><td>Sampai barang di atas kapal, termasuk izin ekspor</td><td>Di atas kapal asal</td></tr>
+<tr><td><b>CFR</b></td><td>FOB + freight</td><td>Di atas kapal asal</td></tr>
+<tr><td><b>CIF</b></td><td>CFR + asuransi</td><td>Di atas kapal asal</td></tr>
+<tr><td><b>DAP</b></td><td>Kirim sampai tujuan, pajak impor belum</td><td>Di tujuan, siap dibongkar</td></tr>
+<tr><td><b>DDP</b></td><td>Sampai tujuan, termasuk bea dan pajak impor</td><td>Di tujuan, siap dibongkar</td></tr></table></div>
+<div class="box tip">FOB, CFR, dan CIF khusus angkutan laut dan sungai. Untuk kontainer atau udara, FCA, CPT, dan CIP lebih tepat.</div>
+</section>
+
+<section data-t="Pengiriman"><h2>Moda, kontainer, dan berat tagih</h2><div class="scroll"><table><tr><th>Pilihan</th><th>Cocok untuk</th><th>Perhatikan</th></tr><tr><td>FCL</td><td>Muatan banyak, satu pemilik</td><td>Free time, detention</td></tr><tr><td>LCL</td><td>Muatan kecil</td><td>Biaya gudang tujuan (CFS)</td></tr><tr><td>Udara</td><td>Urgent, bernilai tinggi</td><td>Berat volume, barang berbahaya</td></tr></table></div><div class="scroll"><table><tr><th>Kontainer</th><th>Kapasitas kira-kira</th></tr><tr><td>20 ft</td><td>33 CBM</td></tr><tr><td>40 ft</td><td>67 CBM</td></tr><tr><td>40 ft HC</td><td>76 CBM</td></tr></table></div><p>Ruang terpakai nyata lebih kecil dari kapasitas, tergantung bentuk kemasan.</p><h3>Kalkulator CBM dan berat tagih</h3><div class="grid" id="cf"><label>Panjang (cm)<input type="number" min="0" id="p" value="60"></label><label>Lebar (cm)<input type="number" min="0" id="l" value="40"></label><label>Tinggi (cm)<input type="number" min="0" id="t" value="40"></label><label>Jumlah koli<input type="number" min="0" id="q" value="20"></label><label>Berat per koli (kg)<input type="number" min="0" id="kg" value="12"></label></div><div class="total" id="co"></div></section>
+<section data-t="Alur">
+<h2>Tujuh langkah impor</h2><p>Ketuk tiap langkah.</p>
+<details open><summary>1. Terima data klien</summary>Deskripsi, nilai, berat, volume, negara asal, tujuan, Incoterm.</details>
+<details><summary>2. Cek HS Code dan Lartas</summary>Cocokkan di BTKI dan INSW. Izin (BPOM, SNI, karantina, PI) diurus sebelum barang dikapalkan.</details>
+<details><summary>3. Hitung landed cost dan kirim penawaran</summary>Pisahkan biaya tetap, pajak, dan risiko biaya tambahan. Minta persetujuan tertulis.</details>
+<details><summary>4. Booking dan pengapalan</summary>Periksa draft BL/AWB: nama, alamat, berat, jumlah koli.</details>
+<details><summary>5. PIB oleh PPJK dan pembayaran</summary>Siapkan dokumen sebelum kapal tiba, bayar bea masuk dan pajak impor.</details>
+<details><summary>6. Penjaluran dan SPPB</summary>Hijau: tanpa periksa fisik. Kuning: periksa dokumen. Merah: periksa fisik dan dokumen. Setelah beres terbit SPPB.</details>
+<details><summary>7. Delivery dan tutup job</summary>Trucking, kembalikan kontainer kosong, cocokkan tagihan dengan estimasi.</details>
+<div class="box"><b>Ekspor, versi singkat:</b> order → cek larangan/pembatasan → booking → PEB → NPE → kontainer masuk terminal → BL terbit → dokumen ke pembeli.</div>
+</section>
+
+<section data-t="Ekspor"><h2>Jalur ekspor langkah demi langkah</h2><details><summary>1. Sepakati order</summary>Harga, Incoterm, cara bayar, jadwal kirim.</details><details><summary>2. Cek aturan</summary>Larangan/pembatasan, bea keluar (hanya komoditas tertentu), syarat negara tujuan.</details><details><summary>3. Booking dan stuffing</summary>Ambil kontainer kosong, muat, pasang segel, catat nomornya.</details><details><summary>4. PEB dan NPE</summary>PPJK mengajukan PEB; NPE jadi izin barang masuk kawasan pabean. Kejar closing time.</details><details><summary>5. BL, COO, kirim dokumen</summary>Cocokkan data lalu kirim ke pembeli sesuai cara bayar.</details><h3>Cara pembayaran</h3><div class="scroll"><table><tr><th>Cara</th><th>Aman untuk</th><th>Catatan</th></tr><tr><td>T/T di muka</td><td>Penjual</td><td>Pembeli menanggung risiko</td></tr><tr><td>Letter of Credit</td><td>Keduanya</td><td>Dokumen harus persis sesuai syarat</td></tr><tr><td>D/P atau D/A</td><td>Sedang</td><td>Lewat bank, tanpa jaminan bayar</td></tr><tr><td>Open account</td><td>Pembeli</td><td>Hanya untuk mitra tepercaya</td></tr></table></div></section>
+<section data-t="Dokumen">
+<h2>Cek kesiapan sebelum ke PPJK</h2><p>Centang yang sudah ada.</p><div class="box" id="docs"></div><div class="total">Kesiapan: <b id="ready">0%</b></div>
+<div class="box tip">Nama barang, jumlah, berat, dan nilai harus sama di invoice, packing list, dan BL. Selisih kecil bisa jadi revisi mahal.</div>
+</section>
+
+<section data-t="Biaya">
+<h2>Biaya tetap dan biaya tak terduga</h2><p>"Tetap" artinya hampir selalu muncul; nominalnya tetap mengikuti tarif vendor.</p>
+<div class="scroll"><table><tr><th>Biaya yang pasti direncanakan</th><th>Catatan</th></tr>
+<tr><td>Freight dan asuransi</td><td>Ikuti Incoterm</td></tr><tr><td>Bea masuk, PPN, PPh 22 impor</td><td>Tergantung HS Code dan status importir</td></tr><tr><td>THC, DO, admin pelayaran</td><td>Minta rincian lokal di awal</td></tr><tr><td>Jasa PPJK dan trucking</td><td>Kunci dengan penawaran tertulis</td></tr></table></div>
+<h3>Si pengejut: ketuk untuk cara mencegah</h3>
+<details><summary>Demurrage dan detention</summary>Kontainer lewat free time. Cegah: minta free time panjang, siapkan dokumen sebelum kapal tiba.</details>
+<details><summary>Storage / penumpukan</summary>Barang menginap di terminal. Cegah: pantau tanggal tiba dan jadwalkan trucking.</details>
+<details><summary>Jalur merah: behandle</summary>Biaya geser, buka, dan periksa kontainer. Cegah: uraian barang jelas dan jujur.</details>
+<details><summary>Nota pembetulan dan denda</summary>Nilai atau HS Code dikoreksi Bea Cukai. Cegah: siapkan bukti bayar, katalog, spesifikasi.</details>
+<details><summary>Revisi BL atau dokumen</summary>Cegah: klien menyetujui draft secara tertulis.</details>
+<details><summary>Lembur, lokasi sempit, antre bongkar</summary>Cegah: survei alamat dan jam terima gudang.</details>
+<div class="box tip"><b>Aturan praktis:</b> cantumkan cadangan sekitar 5–10% dari biaya logistik (angka acuan internal, sesuaikan), dan tulis siapa yang menanggung bila terpakai.</div>
+</section>
+
+<section data-t="Kalkulator">
+<h2>Hitung landed cost</h2><p>Angka awal hanya contoh. Isi kurs pajak (KMK) minggu berjalan dan tarif sesuai HS Code.</p>
+<div class="grid" id="form"></div><div class="total" id="out"></div>
+<p><small>PPN 11% adalah tarif efektif barang non-mewah (12% × 11/12). PPh 22 umumnya 2,5% dengan API, 7,5% tanpa API; komoditas tertentu berbeda. PPnBM, bea tambahan, dan FTA belum dihitung.</small></p>
+</section>
+
+<section data-t="Studi kasus"><h2>Kalau ini terjadi, lakukan apa?</h2><p>Jawab dulu dalam hati, baru buka.</p><details><summary>Kapal tiba besok, packing list beda dengan invoice</summary>Tahan pengajuan, minta klien koreksi dokumen dari pengirim, info PPJK, dan jelaskan risiko storage secara tertulis.</details><details><summary>Barang kena jalur merah</summary>Kabari klien hari itu juga, siapkan dokumen pendukung, jadwalkan periksa fisik bersama PPJK, perbarui estimasi biaya.</details><details><summary>Klien minta nilai invoice diturunkan</summary>Tolak. Itu under invoicing: berisiko denda, penahanan, sampai pidana.</details><details><summary>Barang ternyata kena Lartas dan belum ada izin</summary>Jangan dikapalkan. Kalau sudah di jalan, segera konsultasi PPJK soal opsi dan biayanya.</details></section>
+<section data-t="Template"><h2>Pesan siap pakai</h2><div class="box"><b>Minta data</b><pre>Halo Bapak/Ibu, untuk estimasi biaya mohon kirim: nama dan spesifikasi barang, HS Code (bila ada), nilai, berat, dimensi, asal, tujuan, dan Incoterm. Terima kasih.</pre><button onclick="salin(this)">Salin pesan</button></div><div class="box"><b>Update status</b><pre>Update shipment [nomor]: status [..], langkah berikutnya [..], yang kami perlukan dari Bapak/Ibu [..], paling lambat [tanggal].</pre><button onclick="salin(this)">Salin pesan</button></div><div class="box"><b>Biaya tambahan</b><pre>Mohon perhatian: muncul potensi biaya [jenis] karena [sebab]. Estimasi Rp[..]. Mohon persetujuan sebelum [tanggal].</pre><button onclick="salin(this)">Salin pesan</button></div></section>
+<section data-t="Kamus">
+<h2>Kamus saku</h2><input id="cari" placeholder="Cari istilah…"><div id="kamus"></div>
+</section>
+
+<section data-t="Kuis">
+<h2>Uji dirimu</h2><div id="quiz"></div><div class="total">Skor: <b id="skor">0</b> / 5</div>
+</section>
+<footer>Hanya untuk penggunaan pribadi Muhammad Lutfi Yunus. Materi belajar, bukan keputusan resmi; cek aturan terbaru di Bea Cukai, INSW, atau PPJK.</footer>
+</main>
+<div class="pager"><button onclick="buka(i-1)">Sebelumnya</button><span id="pos"></span><button class="go" onclick="buka(i+1)">Lanjut</button></div>
+<script>
+const $=id=>document.getElementById(id),S=[...document.querySelectorAll('section')];let i=0;
+S.forEach((s,n)=>{const b=document.createElement('button');b.textContent=(n+1)+'. '+s.dataset.t;b.onclick=()=>buka(n);$('nav').append(b)});
+function buka(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>{s.classList.toggle('on',k==i);$('nav').children[k].classList.toggle('on',k==i)});$('pos').textContent=(i+1)+' / '+S.length;$('nav').children[i].classList.add('done');$('bar').style.width=(i+1)/S.length*100+'%';const y=document.querySelector('header').offsetHeight;if(scrollY>y)scrollTo(0,y)}
+['Commercial invoice','Packing list','BL / AWB','Kontrak atau PO','Polis asuransi (bila ada)','NIB yang berlaku sebagai API','Izin Lartas (bila wajib)','COO / Form FTA (bila ada)','Bukti bayar dan spesifikasi barang'].forEach(d=>$('docs').insertAdjacentHTML('beforeend',`<label style="display:block"><input type="checkbox">${d}</label>`));
+$('docs').onchange=()=>{const c=[...$('docs').querySelectorAll('input')];$('ready').textContent=Math.round(c.filter(x=>x.checked).length/c.length*100)+'%'};
+const F={fob:['FOB (USD)',10000],fr:['Freight (USD)',800],as:['Asuransi (USD)',50],kurs:['Kurs pajak (Rp/USD)',16500],bm:['Bea masuk (%)',7.5],ppn:['PPN efektif (%)',11],pph:['PPh 22 (%)',2.5],thc:['THC, DO, dll (Rp)',3000000],ppjk:['Jasa PPJK (Rp)',1500000],truk:['Trucking (Rp)',2500000],tak:['Cadangan tak terduga (Rp)',1000000]};
+for(const k in F)$('form').insertAdjacentHTML('beforeend',`<label>${F[k][0]}<input type="number" min="0" id="${k}" value="${F[k][1]}"></label>`);
+const rp=x=>'Rp '+Math.round(x).toLocaleString('id-ID');
+function hitung(){const v=k=>+$(k).value||0;const cif=(v('fob')+v('fr')+v('as'))*v('kurs'),bm=cif*v('bm')/100,ni=cif+bm,ppn=ni*v('ppn')/100,pph=ni*v('pph')/100,lok=v('thc')+v('ppjk')+v('truk')+v('tak');
+$('out').innerHTML=`Nilai pabean (CIF): ${rp(cif)}<br>Bea masuk: ${rp(bm)}<br>PPN: ${rp(ppn)}<br>PPh 22: ${rp(pph)}<br>Biaya lokal + cadangan: ${rp(lok)}<h3>Total landed cost: <b>${rp(ni+ppn+pph+lok)}</b></h3>`}
+$('form').oninput=hitung;hitung();
+const K={'HS Code':'Kode klasifikasi barang, penentu tarif dan Lartas.','Lartas':'Barang yang dilarang atau dibatasi.','PPJK':'Pengusaha pengurusan jasa kepabeanan.','PIB':'Pemberitahuan Impor Barang.','PEB':'Pemberitahuan Ekspor Barang.','NPE':'Nota Pelayanan Ekspor.','SPPB':'Surat Persetujuan Pengeluaran Barang.','BL / AWB':'Dokumen angkut laut / udara.','API':'Angka Pengenal Importir, melekat pada NIB.','FCL / LCL':'Satu kontainer penuh / gabungan.','THC':'Biaya penanganan di terminal.','DO':'Delivery Order untuk mengambil barang.','Demurrage':'Biaya kontainer terlalu lama di terminal.','Detention':'Biaya kontainer terlalu lama di luar terminal.','COO':'Surat keterangan asal barang.'};
+function kamus(q=''){$('kamus').innerHTML=Object.entries(K).filter(e=>e.join(' ').toLowerCase().includes(q.toLowerCase())).map(([a,b])=>`<div class="box"><b>${a}</b>: ${b}</div>`).join('')||'<p>Istilah belum ada. Coba kata lain.</p>'}
+$('cari').oninput=e=>kamus(e.target.value);kamus();
+const Q=[['Siapa yang membuat PIB?',['Trucking','PPJK','Pelayaran'],1],['CIF terdiri dari?',['FOB + freight + asuransi','FOB + bea masuk','Freight + PPN'],0],['Jalur merah berarti?',['Langsung keluar','Periksa dokumen saja','Periksa fisik dan dokumen'],2],['Dasar PPh 22 impor?',['FOB saja','Nilai pabean + bea masuk','Ongkos truk'],1],['Kapan Lartas dicek?',['Sebelum barang dikapalkan','Setelah barang tiba','Setelah delivery'],0]];let skor=0;
+Q.forEach(([t,o,b])=>{const d=document.createElement('div');d.className='box';d.innerHTML=`<p><b>${t}</b></p>`;o.forEach((x,n)=>{const e=document.createElement('button');e.textContent=x;e.style.margin='4px';e.onclick=()=>{if(d.dataset.ok)return;d.dataset.ok=1;if(n==b)$('skor').textContent=++skor;e.textContent=x+(n==b?' ✓ benar':' ✗ salah');d.insertAdjacentHTML('beforeend',`<p>Jawaban: ${o[b]}</p>`)};d.append(e)});$('quiz').append(d)});
+buka(0);
+$('mode').onclick=()=>document.body.classList.toggle('dark');
+function cbm(){const v=k=>+$(k).value||0,m=v('p')*v('l')*v('t')*v('q')/1e6,w=v('kg')*v('q'),a=m*1e6/6000;
+$('co').innerHTML=`Volume: <b>${m.toFixed(2)} CBM</b><br>Berat aktual: ${w} kg<br>Udara, berat tagih (pembagi 6000): <b>${Math.max(w,a).toFixed(1)} kg</b><br>LCL, tagihan: <b>${Math.max(m,w/1000).toFixed(2)} W/M</b>`}
+$('cf').oninput=cbm;cbm();
+function salin(b){const t=b.previousElementSibling;navigator.clipboard.writeText(t.textContent).then(()=>b.textContent='Tersalin',()=>{getSelection().selectAllChildren(t);b.textContent='Teks dipilih, salin manual'})}
+</script></body></html>
